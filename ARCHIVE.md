@@ -1,5 +1,8 @@
 # IDM-Theme — ARCHIVE.md
 
+## 2026-11-15
+- Downloads opened only with VPN (release-assets.githubusercontent.com is blocked in Iran). Pages now deploys from Actions (`pages.yml`) with the latest release under `dl/`; page + README link https://corenetbase.com/IDM-Theme/dl/.
+
 ## 2026-11-11
 - IDM Modern installed on Sadeq's PC; IDM shortcuts now open it (`set-default.ps1`). App is single-instance and starts IDM in the tray if needed. Release zip re-uploaded (same v1.0.0).
 - Window buttons changed to Windows style (minimize · maximize/restore · close, red close hover).
