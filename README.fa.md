@@ -38,8 +38,8 @@ TA53aFyGNfSAcrCaJi9QmA9x5W47nPJcf7
 
 ## دانلود
 
-- **برنامه‌ی IDM Modern:** [`IDM-Modern-win-x64.zip`](https://github.com/Plus98ir/IDM-Theme/releases/latest/download/IDM-Modern-win-x64.zip). فایل را باز کنید و `IDM Modern.exe` را اجرا کنید. نصب و Node.js لازم ندارد.
-- **تم تولبار:** [`UIUXMonster-Dark-Toolbar.zip`](https://github.com/Plus98ir/IDM-Theme/releases/latest/download/UIUXMonster-Dark-Toolbar.zip)
+- **برنامه‌ی IDM Modern:** [`IDM-Modern-win-x64.zip`](https://corenetbase.com/IDM-Theme/dl/IDM-Modern-win-x64.zip). فایل را باز کنید و `IDM Modern.exe` را اجرا کنید. نصب و Node.js لازم ندارد.
+- **تم تولبار:** [`UIUXMonster-Dark-Toolbar.zip`](https://corenetbase.com/IDM-Theme/dl/UIUXMonster-Dark-Toolbar.zip)
 - **وبسایت:** https://corenetbase.com/IDM-Theme/
 
 خود IDM باید نصب باشد (تست‌شده با نسخه‌ی 6.43 روی ویندوز ۱۰ و ۱۱).

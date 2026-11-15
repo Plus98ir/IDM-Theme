@@ -32,8 +32,8 @@ A modern dark look for Internet Download Manager: a new UI with Windows-style wi
 
 ## Download
 
-- **IDM Modern (app):** [`IDM-Modern-win-x64.zip`](https://github.com/Plus98ir/IDM-Theme/releases/latest/download/IDM-Modern-win-x64.zip). Unzip and run `IDM Modern.exe`. Nothing to install and no Node.js needed.
-- **Toolbar theme:** [`UIUXMonster-Dark-Toolbar.zip`](https://github.com/Plus98ir/IDM-Theme/releases/latest/download/UIUXMonster-Dark-Toolbar.zip)
+- **IDM Modern (app):** [`IDM-Modern-win-x64.zip`](https://corenetbase.com/IDM-Theme/dl/IDM-Modern-win-x64.zip). Unzip and run `IDM Modern.exe`. Nothing to install and no Node.js needed.
+- **Toolbar theme:** [`UIUXMonster-Dark-Toolbar.zip`](https://corenetbase.com/IDM-Theme/dl/UIUXMonster-Dark-Toolbar.zip)
 - **Website:** https://corenetbase.com/IDM-Theme/
 
 IDM itself must be installed (tested with 6.43, Windows 10/11).
