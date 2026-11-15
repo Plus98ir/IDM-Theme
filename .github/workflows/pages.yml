@@ -33,7 +33,7 @@ jobs:
         run: |
           cp -r docs _site
           mkdir -p _site/dl
-          gh release download -R "$GITHUB_REPOSITORY" -D _site/dl
+          gh release download -R "$GITHUB_REPOSITORY" -p "*" -D _site/dl
           ls -l _site/dl
           test -s _site/dl/IDM-Modern-win-x64.zip
       - uses: actions/upload-pages-artifact@v3
