@@ -5,7 +5,7 @@ name: Pages
 on:
   push:
     branches: [main]
-    paths: [docs/**, .github/workflows/pages.yml]
+    paths: ['docs/**', '!docs/**/*.md', '.github/workflows/pages.yml']
   release:
     types: [published]
   workflow_dispatch:
@@ -29,6 +29,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp -r docs _site
+          # project notes (docs/*.md, docs/spec, docs/decisions...) stay out of the site
+          find _site -name '*.md' -delete && find _site -type d -empty -delete
           mkdir -p _site/dl
           gh release download -R "$GITHUB_REPOSITORY" -p "*" -D _site/dl
           ls -l _site/dl

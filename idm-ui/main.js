@@ -459,12 +459,15 @@ async function handleIdmCommand(cmd, payload) {
 let mainWindow = null;
 let tray = null;
 let isQuitting = false;
+// Started by Windows at sign-in (set-default.ps1 adds a Run entry): stay in the tray, no window.
+const startHidden = process.argv.includes('--hidden');
 
 function showMainWindow() {
   if (!mainWindow) {
     createWindow();
     return;
   }
+  mainWindow.wasShownByUser = true;
   if (mainWindow.isMinimized()) mainWindow.restore();
   mainWindow.show();
   mainWindow.focus();
@@ -522,7 +525,7 @@ function createWindow() {
   mainWindow.loadFile(path.join(__dirname, 'index.html'));
 
   mainWindow.once('ready-to-show', () => {
-    mainWindow.show();
+    if (!startHidden || mainWindow.wasShownByUser) mainWindow.show();
   });
 
   mainWindow.on('maximize', () => mainWindow?.webContents.send('win:state', { maximized: true }));

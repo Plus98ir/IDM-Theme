@@ -5,9 +5,11 @@
     - Copies IDM Modern to %LOCALAPPDATA%\Programs\IDM Modern (when run from somewhere else).
     - Points IDM's Desktop / Start Menu / taskbar shortcuts to IDM Modern (IDM icon kept).
     - Adds an "IDM Classic" Start Menu shortcut for the original window.
+    - Starts IDM Modern with Windows, in the tray only (no window), so its tray icon is there
+      after a restart; IDM Modern then starts IDM in the tray too.
     IDM itself is not changed; IDM Modern starts IDM in the tray in the background.
 .PARAMETER Undo
-    Points the shortcuts back to IDMan.exe and removes "IDM Classic".
+    Points the shortcuts back to IDMan.exe, removes "IDM Classic" and the start-with-Windows entry.
 #>
 param([switch]$Undo)
 
@@ -41,6 +43,8 @@ $Folders = @(
     "$env:APPDATA\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar"
 ) | Where-Object { $_ -and (Test-Path $_) }
 
+$RunKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+$RunName = 'IDM Modern'
 $ClassicLnk = Join-Path ([Environment]::GetFolderPath('Programs')) "IDM Classic.lnk"
 $ModernLnks = @((Join-Path ([Environment]::GetFolderPath('Desktop')) "IDM Modern.lnk"),
                 (Join-Path ([Environment]::GetFolderPath('Programs')) "IDM Modern.lnk"))
@@ -74,6 +78,7 @@ if ($Undo) {
         Write-Host "Restored: $($s.FullName)" -ForegroundColor Cyan
     }
     Remove-Item $ClassicLnk -ErrorAction SilentlyContinue
+    Remove-ItemProperty $RunKey -Name $RunName -ErrorAction SilentlyContinue
     Write-Host "`nDone. IDM shortcuts open the classic IDM window again." -ForegroundColor Green
     exit 0
 }
@@ -109,6 +114,10 @@ $c.WorkingDirectory = Split-Path $IdmExe
 $c.IconLocation = "$IdmExe,0"
 $c.Description = "Classic Internet Download Manager window"
 $c.Save()
+
+# Start with Windows: tray only, no window (the app reads --hidden).
+Set-ItemProperty $RunKey -Name $RunName -Value "`"$AppExe`" --hidden"
+Write-Host "Starts with Windows (tray only): $RunKey\$RunName" -ForegroundColor Cyan
 
 # Show IDM Modern's tray icon next to the clock and move IDM's own one into the ^ overflow,
 # so clicking the tray icon opens IDM Modern. (IDM Modern's entry appears after its first run.)
